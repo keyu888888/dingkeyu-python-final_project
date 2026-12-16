@@ -1,0 +1,36 @@
+PASS: batch vs single, first EOT, causal mask, truncation, ties and invalid inputs
+a giant panda relaxing in Chengdu | expected=7 top1=7 rank=1
+一只在成都休息的大熊猫 | expected=7 top1=7 rank=1
+scoops of ice cream | expected=1 top1=1 rank=1
+几勺冰淇淋 | expected=1 top1=4 rank=5
+a vintage car | expected=6 top1=6 rank=1
+一辆老式汽车 | expected=6 top1=6 rank=1
+a flock of birds flying over water | expected=4 top1=4 rank=1
+一群鸟飞过水面 | expected=4 top1=4 rank=1
+一张冰淇淋的照片 | expected=1 top1=7 rank=6
+冰淇淋 | expected=1 top1=4 rank=5
+几勺冰淇淋 ice cream | expected=1 top1=1 rank=1
+caption   I2T top1=10/10 top3=10/10
+caption   T2I top1=10/10 top3=10/10
+headline  I2T top1=8/10 top3=9/10
+headline  T2I top1=6/10 top3=9/10
+text      I2T top1=10/10 top3=10/10
+text      T2I top1=10/10 top3=10/10
+{
+  "python": "3.14.0",
+  "numpy": "2.5.0",
+  "pillow": "12.2.0",
+  "image_max_abs_error": 4.12575900554657e-07,
+  "image_max_norm_error": 5.960464477539063e-08,
+  "text_max_abs_error": 2.7567148208618164e-07,
+  "text_max_norm_error": 5.960464477539063e-08,
+  "scale": 100.0,
+  "aligned_loss": 1.2921942248535493e-05,
+  "aligned_scalar_loss": 1.2922622213311347e-05,
+  "shifted_loss": 23.013355207098314,
+  "shifted_scalar_loss": 23.013357475317157,
+  "image_to_text_top1": 10,
+  "image_to_text_top3": 10,
+  "text_to_image_top1": 10,
+  "text_to_image_top3": 10
+}

@@ -1,0 +1,12 @@
+﻿query,language,target,best,target_score,target_rank,score,runner_up,margin,headline
+a giant panda relaxing in Chengdu,en,7,7,0.805010974407196,1,0.805010974407196,4,0.21539777517318726,"In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+一只在成都休息的大熊猫,zh,7,7,0.6500489115715027,1,0.6500489115715027,4,0.022716939449310303,"In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+scoops of ice cream,en,1,1,0.6904662251472473,1,0.6904662251472473,6,0.16420787572860718,"Celebrating America, Scoop by Frosty Scoop"
+几勺冰淇淋,zh,1,4,0.5787346363067627,5,0.6181927919387817,7,0.01674628257751465,Using the Airbnb Model to Protect the Environment
+a vintage car,en,6,6,0.6900017857551575,1,0.6900017857551575,3,0.15041261911392212,"Weekend Auto Calendar: Pebble, Pebble Everywhere"
+一辆老式汽车,zh,6,6,0.6577434539794922,1,0.6577434539794922,4,0.026341497898101807,"Weekend Auto Calendar: Pebble, Pebble Everywhere"
+a flock of birds flying over water,en,4,4,0.716022789478302,1,0.716022789478302,8,0.1437469720840454,Using the Airbnb Model to Protect the Environment
+一群鸟飞过水面,zh,4,4,0.6380529403686523,1,0.6380529403686523,7,0.002798616886138916,Using the Airbnb Model to Protect the Environment
+一张冰淇淋的照片,retry-zh,1,7,0.6020385026931763,6,0.6371215581893921,4,0.009798824787139893,"In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+冰淇淋,retry-zh,1,4,0.6173099279403687,5,0.6437419652938843,7,0.0135536789894104,Using the Airbnb Model to Protect the Environment
+几勺冰淇淋 ice cream,retry-mixed,1,1,0.7631428837776184,1,0.7631428837776184,6,0.17434507608413696,"Celebrating America, Scoop by Frosty Scoop"

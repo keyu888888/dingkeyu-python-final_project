@@ -1,0 +1,4 @@
+python test.py --text "a giant panda relaxing in Chengdu" --image demo_data\images\n24_013f8125-c120-525a-89c1-e12d6ae07bc6.jpg --output evidence/results
+D:\python小程序\Python_Final_Project\Python_Final_Project\demo_data\images\n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg
+caption: According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million.
+headline: Weekend Auto Calendar: Pebble, Pebble Everywhere

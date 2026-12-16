@@ -1,0 +1,18 @@
+{
+  "python": "3.14.0",
+  "numpy": "2.5.0",
+  "pillow": "12.2.0",
+  "image_max_abs_error": 4.12575900554657e-07,
+  "image_max_norm_error": 5.960464477539063e-08,
+  "text_max_abs_error": 2.7567148208618164e-07,
+  "text_max_norm_error": 5.960464477539063e-08,
+  "scale": 100.0,
+  "aligned_loss": 1.2921942248535493e-05,
+  "aligned_scalar_loss": 1.2922622213311347e-05,
+  "shifted_loss": 23.013355207098314,
+  "shifted_scalar_loss": 23.013357475317157,
+  "image_to_text_top1": 10,
+  "image_to_text_top3": 10,
+  "text_to_image_top1": 10,
+  "text_to_image_top3": 10
+}
