@@ -28,10 +28,7 @@ class TextEncoder:
 
         # Step 2: Run all 12 Transformer layers, hiding future tokens. [TODO-07]
         # This actual OpenCLIP tower uses causal attention without a padding mask.
-        if tokens.ndim != 2 or not len(tokens) or tokens.shape[1] != len(self.position):
-            raise ValueError("Expected a nonempty token batch matching the context length")
-        if tokens.dtype.kind not in "iu" or (tokens < 0).any() or (tokens >= len(self.embedding)).any():
-            raise ValueError("Expected integer token IDs in the vocabulary")
+        # raise NotImplementedError("TODO-07 Step 2")
         for block in self.blocks:
             x = block(x, causal=True)
 
@@ -40,20 +37,16 @@ class TextEncoder:
 
         # Step 4: Locate the first EOT=49407 token for each sample; [B]. [TODO-07]
         # EOT is the largest token ID; a basic loop also handles EOT inside user text.
-        positions = []
-        for row in tokens:
-            for index, token in enumerate(row):
-                if token == 49407:
-                    positions.append(index)
-                    break
-            else:
-                raise ValueError("Missing EOT token 49407")
+        # raise NotImplementedError("TODO-07 Step 4")
+        positions = [list(row).index(49407) for row in tokens]
 
         # Step 5: Slice one EOT vector per sample, then stack; [B,512]. [TODO-07]
+        # raise NotImplementedError("TODO-07 Step 5")
         pooled = np.stack([x[sample, position] for sample, position in enumerate(positions)])
 
         # Step 6: Project pooled vectors into the shared space; [B,512]. [TODO-07]
         # text_projection is [in,out]; do NOT transpose it.
+        # raise NotImplementedError("TODO-07 Step 6")
         output = pooled @ self.projection
 
         # Step 7: Sum squared features, then take sqrt for row lengths; [B,1]. (provided)
