@@ -22,23 +22,23 @@ class TextEncoder:
         return words + self.position
 
     def __call__(self, tokens):
-        """Exercise 07: Pool the EOT text token and return unit vectors; [B,512]."""
+        """TODO-07: Pool the EOT text token and return unit vectors; [B,512]."""
         # Step 1: Look up word vectors and add positions; [B,77,512]. (provided)
+        x = self.embed(tokens)
+
+        # Step 2: Run all 12 Transformer layers, hiding future tokens. [TODO-07]
+        # This actual OpenCLIP tower uses causal attention without a padding mask.
         if tokens.ndim != 2 or not len(tokens) or tokens.shape[1] != len(self.position):
             raise ValueError("Expected a nonempty token batch matching the context length")
         if tokens.dtype.kind not in "iu" or (tokens < 0).any() or (tokens >= len(self.embedding)).any():
             raise ValueError("Expected integer token IDs in the vocabulary")
-        x = self.embed(tokens)
-
-        # Step 2: Run all 12 Transformer layers, hiding future tokens.
-        # This actual OpenCLIP tower uses causal attention without a padding mask.
         for block in self.blocks:
             x = block(x, causal=True)
 
         # Step 3: Apply feature normalization to all output tokens; [B,77,512]. (provided)
         x = self.post_norm(x)
 
-        # Step 4: Locate the first EOT=49407 token for each sample; [B].
+        # Step 4: Locate the first EOT=49407 token for each sample; [B]. [TODO-07]
         # EOT is the largest token ID; a basic loop also handles EOT inside user text.
         positions = []
         for row in tokens:
@@ -49,10 +49,10 @@ class TextEncoder:
             else:
                 raise ValueError("Missing EOT token 49407")
 
-        # Step 5: Slice one EOT vector per sample, then stack; [B,512].
+        # Step 5: Slice one EOT vector per sample, then stack; [B,512]. [TODO-07]
         pooled = np.stack([x[sample, position] for sample, position in enumerate(positions)])
 
-        # Step 6: Project pooled vectors into the shared space; [B,512].
+        # Step 6: Project pooled vectors into the shared space; [B,512]. [TODO-07]
         # text_projection is [in,out]; do NOT transpose it.
         output = pooled @ self.projection
 
