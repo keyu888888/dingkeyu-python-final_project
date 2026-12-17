@@ -2,7 +2,9 @@
 
 在课程提供的微调权重上运行图像、文本两套 Transformer。输入一句话返回本地图库中得分最高的图片，输入图片返回候选文本中排名第一的 caption 和 headline。所有查询共用一套模型，图片说明来自图库记录。推理和损失用基础 NumPy 及 Python 标准库实现。
 
-## 复现
+![Streamlit 图文索引首页](evidence/streamlit.png)
+
+## 获取代码与权重
 
 安装 Git LFS 后克隆仓库。模型权重由 Git LFS 管理，直接下载网页 ZIP 可能只得到指针文件。已经克隆的用户可在仓库根目录执行 `git lfs pull`。
 
@@ -12,6 +14,26 @@ git clone https://github.com/keyu888888/dingkeyu-python-final_project.git
 cd dingkeyu-python-final_project
 git lfs pull
 ```
+
+## 运行交互网页
+
+在仓库根目录执行以下命令。网页依赖清单包含原有推理依赖和 Streamlit 1.68.0。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+打开终端显示的本地网址（默认 http://localhost:8501 ），运行期间保持终端开启。首次查询会加载权重并计算图库特征，可能需要几十秒。按 Ctrl+C 停止服务。
+
+- **文字找图片**　输入 `a giant panda relaxing in Chengdu` 并回车，首位应显示大熊猫。
+- **图片找文字**　点击图库中的老爷车可查看 1948 Tucker 48 的说明。也可上传 JPG、PNG 或 WebP（最多 10 MB、1600 万像素），确认预览后点击“查找匹配文字”。
+- **查看排名**　右上角可选前 1–10 条，默认 3 条。展开标题可对照图片和原文。条形表示余弦相似度，分数越高越接近，不能当作概率。切换条数会复用本次查询的分数。
+
+网页在本机运行时，上传图片由本机处理。结果来自随项目提供的 10 条新闻记录。即使上传图库之外的图片，页面也只会返回候选中最接近的已有标题与说明。
+
+## 命令行复现
 
 本机实测 Windows、Python 3.14.0、NumPy 2.5.0、Pillow 12.2.0。绘制额外分析图时使用 Matplotlib 3.11.2。以下命令在包含 test.py 的目录执行。中文终端建议使用 UTF-8。
 
@@ -31,6 +53,8 @@ python test.py --interactive
 
 | 路径 | 职责 |
 | --- | --- |
+| app.py、web.css、.streamlit/config.toml | 网页入口、布局和主题。复用 test.py 的 Test 类执行双向检索 |
+| requirements-web.txt | 网页安装清单，引用命令行的 requirements.txt |
 | preprocess_image.py、preprocess_text.py | 原有预处理。图像短边缩放、居中裁剪、标准化，文本使用模型自带 BPE，固定长度 77 |
 | image_encoder.py | 练习 01–06。图像切块、共享注意力和 Transformer、图像嵌入与归一化 |
 | text_encoder.py | 练习 07。因果注意力、首个 EOT 池化、投影 |
