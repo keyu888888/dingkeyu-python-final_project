@@ -118,7 +118,7 @@ def main():
     st.set_page_config(page_title="图文索引 · OpenCLIP", page_icon="🔎", layout="wide")
     st.html(f"<style>{styles()}</style>")
     st.html('<div class="mast"><div class="eyebrow">OPENCLIP　 /　 ViT-B-32</div>'
-            '<h1>图文索引</h1><p>用一句话找照片，或从照片找回新闻标题与说明。</p></div>')
+            '<h1>图文索引</h1></div>')
     navigation, count = st.columns([4, 1], vertical_alignment="bottom")
     mode = navigation.segmented_control("检索方向", [TEXT, PHOTO], default=TEXT, key="mode",
                                         on_change=reset_results, required=True, label_visibility="collapsed")
